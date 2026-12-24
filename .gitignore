@@ -1,0 +1,14 @@
+# OS and editor artifacts
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Never commit Antigravity auth tokens, machine-local configs, or runtime files
+*oauth-token
+config/config.json
+config/mcp_config.json
+config/projects/
+config/node_modules/
+config/.migrated
+config/.backup-*
