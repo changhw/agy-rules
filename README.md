@@ -12,6 +12,8 @@ Global rules and skills for the Antigravity CLI (`agy`), mirroring `~/.gemini/co
     ├── rules/
     │   └── code-review-guardrails.md   # Always-on global rules
     └── skills/                         # Custom global skills (<skill-name>/SKILL.md)
+        └── scientific-code-audit/
+            └── SKILL.md                # Scientific PDE/FEM/Jacobian audit workflow
 ```
 
 Optional files/directories placed under `config/` (`AGENTS.md`, `skills.json`, `plugins.json`, `plugins/<plugin-name>/`) are also deployed automatically if present.
