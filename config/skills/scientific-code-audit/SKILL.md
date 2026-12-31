@@ -61,12 +61,15 @@ Never collapse code-level independence into an unqualified claim of physical con
    - Rewrite a temporary copy of the header (or override via preprocessor flags) and verify distinct preprocessed output (`gfortran -cpp -E -P`) **and** assert `max|out(ON) - out(OFF)| > tol` on a non-degenerate state.
    - Never silently adjust a Python reference oracle to match an accidentally active macro while keeping an `OFF` / `noFoo` label.
 
-## Stage 5: Pre-Delivery Prose-Equation & Limitations Audit
+## Stage 5: Pre-Delivery Prose, Recommendation & Limitations Audit
 
 Before finalizing the audit report:
 1. Cross-check **every** displayed equation in the report prose term-by-term (signs, factors of `1/2`, `γ`, `γ-1`, `R`, `1/R`) against both the source code and the verified test oracle.
 2. Check every internal cross-reference across sections to ensure no contradiction in sign convention or terminology (e.g., stress tensor sign in literature section vs. derivation section).
-3. Add an explicit **Verification Scope & Limitations** table distinguishing:
+3. **Verify every prose vanishing / symmetry explanation (`X ≡ 0`)**: Substitute explicit field/fixture definitions into the Stage 1 component equations—or inspect the actual numerical array produced on the test fixture—before asserting that a component vanishes by symmetry/alignment (e.g., `B_pol ⊥ ∇ψ` makes `|B_pol × ∇p|` proportional to `|∇ψ · ∇p|`, not `|∇ψ × ∇p|`) or explaining why a regression test missed an injected fault.
+4. **Audit every proposed fix or optimization snippet**: Trace the full declaration → initialization → write → downstream-read lifecycle of every buffer touched by any suggested patch (or compile-test it with `-fcheck=all -Wuninitialized`). Never suggest narrowing a loop over variables without verifying all downstream reads of its output arrays remain initialized.
+5. **Verify proposed test non-degeneracy & calibrate severity by reachability**: Confirm `max|out(clean) - out(faulty)| > tol` on every suggested regression-test fixture (branch entry alone is insufficient if symmetry makes the target value `0` at the probed point). Reserve `P0–P2` for defects reachable through supported call chains and in-scope inputs; grade internal-helper pre-conditions, optional cleanups, and out-of-scope topology notes as `P3`, and do not generalize scope-specific guards (such as boundary codes) across unverified topologies.
+6. Add an explicit **Verification Scope & Limitations** table distinguishing:
    - What was executed verbatim (unit subroutines, isolated `.o` targets, direct-quadrature kernels).
    - What was simplified or stubbed (stripped outer `#ifdef` or row guards, mocked DFT replacing FFTW, synthetic headers).
    - What was **not** executed (full end-to-end diagnostic CLIs such as `jorek2vtk`/`new_diag`, full executable linking, physical simulation cases).
